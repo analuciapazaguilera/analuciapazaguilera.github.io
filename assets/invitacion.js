@@ -15,6 +15,7 @@
   var inv = id && L.find(function (g) { return g.id.toLowerCase() === id.toLowerCase(); });
   var max = 10;
   if (!E.mostrarOrganizacion || inv) $("bloque-org").remove();
+  else if (E.hojaOrganizacion) $("hoja").href = E.hojaOrganizacion; else $("hoja").remove();
   if (inv) {
     max = inv.pases || 1;
     $("saludo-nombre").textContent = "¡Hola, " + inv.nombre + "!";

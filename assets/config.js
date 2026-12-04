@@ -28,6 +28,9 @@ window.EVENTO = {
   // Mientras sea proyecto: muestra el botón de "Organización y presupuesto" en la portada.
   // Cuando se envíen las invitaciones, cámbialo a false.
   mostrarOrganizacion: true,
+
+  // Hoja de Google con el presupuesto, invitados y pendientes (solo la abren quienes tienen acceso).
+  hojaOrganizacion: "https://docs.google.com/spreadsheets/d/1XnpM4bmXfL4gORkToKs4uamy5suUpo9_7rQQlmUMfWE/edit",
   dressCode: "Look de granja: cuadritos, overoles, sombreros de paja y colores de campo.",
   regalo: "Tu presencia es nuestro mejor regalo."
 };
