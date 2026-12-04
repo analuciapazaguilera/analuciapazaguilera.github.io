@@ -51,7 +51,7 @@ window.Efectos = (function () {
     var cv = document.createElement("canvas"); cv.className = "confeti"; document.body.appendChild(cv);
     var ctx = cv.getContext("2d"), dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
-    var colores = ["#f7c6d2", "#fbe9a6", "#c4ead3", "#c4e5f6", "#ddd1f6", "#ffd9c0", "#e7a3b5"], ps = [];
+    var colores = ["#e8dcc8", "#d8c6ad", "#b49a74", "#ffffff", "#f3ede4", "#c9b28f", "#efe3cf"], ps = [];
     for (var i = 0; i < (cantidad || 160); i++) ps.push({
       x: W / 2 + (Math.random() - 0.5) * 120, y: H * 0.55, vx: (Math.random() - 0.5) * 16, vy: -8 - Math.random() * 14,
       r: 5 + Math.random() * 6, g: Math.random() * Math.PI, vg: (Math.random() - 0.5) * 0.4, c: colores[i % colores.length], redondo: Math.random() < 0.3 });

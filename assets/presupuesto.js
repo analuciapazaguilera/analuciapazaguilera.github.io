@@ -23,7 +23,7 @@ window.PRESUPUESTO = {
     { nombre: "Decoración: el puesto del mercado", items: [
       { c: "Puesto con toldo de rayas y arco",          cant: 1,  precio: 0 },
       { c: "Letrero «Analu's Farmers Market»",          cant: 1,  precio: 0 },
-      { c: "Arco de globos pastel (rosa, limón, cielo, menta y lavanda)", cant: 1,  precio: 0 },
+      { c: "Flores blancas y follaje para el puesto", cant: 1,  precio: 0 },
       { c: "Canastas de mimbre",                        cant: 20, precio: 0 },
       { c: "Cajones de madera",                         cant: 6,  precio: 0 },
       { c: "Frutas y verduras frescas para exhibir",    cant: 1,  precio: 0 },

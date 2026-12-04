@@ -33,5 +33,12 @@ Después de cambiar algo en `assets/`, actualiza ese número en todos los `.html
 ## Vista previa al compartir (Open Graph)
 
 Cada página tiene etiquetas `og:` y `twitter:` en su `<head>`. La imagen es `assets/og.jpg` (1200×630).
-Si cambias la imagen, súbele el número en `og.jpg?v=1` (a `?v=2`, etc.) en las cinco páginas para que
+Si cambias la imagen, súbele el número en `og.jpg?v=2` (a `?v=3`, etc.) en las cinco páginas para que
 WhatsApp y Facebook dejen de mostrar la vieja.
+
+## Música de fondo
+
+`assets/musica-analu.mp3` es una balada de saxofón original compuesta para el cumple (sin derechos de terceros).
+Suena al abrir el sobre de la invitación (los navegadores no dejan reproducir audio sin un toque) y el botón
+«Música» abajo a la derecha la pausa o la vuelve a encender. Para cambiarla, pon otro mp3 en `assets/` y su ruta en
+`musica:` de `assets/config.js`; para quitarla, deja `musica: ""`.

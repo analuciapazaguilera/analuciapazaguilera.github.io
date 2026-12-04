@@ -37,6 +37,7 @@
     var abierto = false;
     function abrir() {
       if (abierto) return; abierto = true; s.classList.add("abierto"); txt.textContent = "¡Bienvenido a la feria!";
+      if (window.Musica) Musica.alAbrir();
       setTimeout(function () { capa.classList.add("fuera"); document.body.style.overflow = ""; if (window.Efectos) Efectos.confeti(90); }, 2300);
       setTimeout(function () { capa.remove(); }, 3000);
     }

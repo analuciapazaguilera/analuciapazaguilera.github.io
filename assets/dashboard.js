@@ -2,9 +2,9 @@
   var E = window.EVENTO, P = window.PanelDatos, el = P.el, $ = function (id) { return document.getElementById(id); };
   // Colores validados (CVD y contraste) sobre la superficie crema; "sin ver" es el fondo neutro
   var ESTADOS = [
-    { k: "acepto",  nombre: "Aceptaron",                 color: "#74b356" },
-    { k: "vio",     nombre: "Vieron, sin responder",     color: "#6a9fd8" },
-    { k: "rechazo", nombre: "Rechazaron",                color: "#ee8459" },
+    { k: "acepto",  nombre: "Aceptaron",                 color: "#73a04f" },
+    { k: "vio",     nombre: "Vieron, sin responder",     color: "#5e8fcb" },
+    { k: "rechazo", nombre: "Rechazaron",                color: "#d9824f" },
     { k: "sinver",  nombre: "Aún no la ven",             color: "#eadfcf" }
   ];
   var COLOR = {}; ESTADOS.forEach(function (s) { COLOR[s.k] = s; });
@@ -31,7 +31,7 @@
 
     // KPIs
     var k = $("kpis"); k.innerHTML = "";
-    var acentos = ["#fbe9a6", "#c4e5f6", "#74b356", "#ee8459", "#eadfcf"], ti = 0;
+    var acentos = ["#b49a74", "#d8c6ad", "#73a04f", "#d9824f", "#eadfcf"], ti = 0;
     [["Invitaciones", total, gente(personas) + " · meta: " + E.capacidad, null],
      ["Vieron su invitación", vieron, pct(vieron, total) + " · " + aperturas + " aperturas en total", null],
      ["Aceptaron", c.acepto, pct(c.acepto, total) + " · vienen " + gente(p.acepto), "acepto"],

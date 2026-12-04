@@ -28,6 +28,8 @@ window.EVENTO = {
   confirmarAntesDe: "13 de marzo de 2027",
 
   capacidad: 120,
+  // Música de fondo de la invitación (pon "" para quitarla, o la ruta a otro mp3 tuyo)
+  musica: "assets/musica-analu.mp3",
 
   // Mientras sea proyecto: muestra el botón de "Organización y presupuesto" en la portada.
   // Cuando se envíen las invitaciones, cámbialo a false.
