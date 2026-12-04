@@ -21,10 +21,18 @@
   }
   function llamar(datos) {
     return fetch(E.rsvpUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(datos), keepalive: true }).then(function (r) { return r.json(); });
+      body: JSON.stringify(datos), keepalive: true })
+      .catch(function () { throw new Error("sin conexión con la aplicación web (revisa que el acceso sea «Cualquier persona»)"); })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        try { return JSON.parse(t); }
+        catch (e) { throw new Error("la aplicación web no respondió con datos (¿pide iniciar sesión? el acceso debe ser «Cualquier persona»)"); }
+      });
   }
   // Cada vez que el invitado abre su enlace: última apertura y cantidad de aperturas
-  if (inv && E.rsvpUrl && !q.get("vista")) llamar({ tipo: "apertura", codigo: inv.id }).catch(function () {});
+  if (inv && E.rsvpUrl && !q.get("vista")) llamar({ tipo: "apertura", codigo: inv.id })
+    .then(function (r) { if (!r.ok) console.warn("Apertura no registrada:", r.error); })
+    .catch(function (e) { console.warn("Apertura no registrada:", e.message); });
 
   // Cuenta regresiva
   var fiesta = new Date(E.fecha).getTime();
@@ -69,7 +77,7 @@
       $("enviar").disabled = true; $("enviar").textContent = "Enviando…";
       llamar(datos)
         .then(function (r) { if (!r.ok) throw new Error(r.error); listo(); })
-        .catch(function () { error("No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo otra vez."); })
+        .catch(function (e) { error("No pudimos enviar tu respuesta. Inténtalo otra vez en un momento. (Detalle: " + e.message + ")"); })
         .then(function () { $("enviar").disabled = false; $("enviar").textContent = "Enviar mi respuesta"; });
     } else if (E.whatsapp) {
       var txt = (datos.asiste === "si"

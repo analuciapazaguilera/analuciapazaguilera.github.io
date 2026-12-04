@@ -5,7 +5,13 @@ window.PanelDatos = (function () {
 
   function pedir(clave) {
     return fetch(E.rsvpUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ tipo: "panel", clave: clave }) }).then(function (r) { return r.json(); });
+      body: JSON.stringify({ tipo: "panel", clave: clave }) })
+      .catch(function () { throw new Error("sin conexión con la aplicación web (revisa que el acceso sea «Cualquier persona»)"); })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        try { return JSON.parse(t); }
+        catch (e) { throw new Error("la aplicación web no respondió con datos (¿pide iniciar sesión? el acceso debe ser «Cualquier persona»)"); }
+      });
   }
 
   // Muestra el acceso con clave y llama a alListo(datos) cuando hay datos
@@ -21,7 +27,8 @@ window.PanelDatos = (function () {
       }).catch(function (e) {
         localStorage.removeItem(CLAVE);
         acceso.classList.remove("oculto"); contenido.classList.add("oculto");
-        err.textContent = /Clave/.test(e.message) ? "La clave no es correcta." : "No pudimos conectar con la hoja. Inténtalo otra vez.";
+        err.textContent = /Clave incorrecta/.test(e.message) ? "La clave no es correcta (o todavía no se puso en la hoja: menú Cumple Analu)."
+          : "No pudimos leer la hoja. Detalle: " + e.message;
         err.classList.remove("oculto");
       }).then(function () { $("btn-clave").disabled = false; });
     }

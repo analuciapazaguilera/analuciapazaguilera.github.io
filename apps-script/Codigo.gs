@@ -58,7 +58,8 @@ function doPost(e) {
 }
 
 function doGet() {
-  return responder({ ok: true, servicio: 'Invitaciones del cumple de Analu' });
+  return responder({ ok: true, servicio: 'Invitaciones del cumple de Analu', version: 3,
+    hojaConectada: !!SpreadsheetApp.getActiveSpreadsheet() });
 }
 
 // Datos para el dashboard y la página de felicitaciones
