@@ -1,0 +1,29 @@
+/* ============================================================
+   DATOS DEL CUMPLE — edita aquí y se actualiza toda la página
+   ============================================================ */
+window.EVENTO = {
+  bebe: "Ana Lucía Paz Aguilera",
+  apodo: "Analu",
+  nacimiento: "2026-03-27",
+  padres: ["Roy Ruddy Paz Demiquel", "María José Aguilera Cespedes"],
+  tema: "Analu Farmers Market",
+
+  // Fecha y hora de la fiesta (hora de Bolivia, -04:00). POR CONFIRMAR.
+  fecha: "2027-03-27T16:00:00-04:00",
+  fechaTexto: "Sábado 27 de marzo de 2027",
+  horaTexto: "16:00",
+
+  // Lugar. POR CONFIRMAR.
+  lugar: "Lugar por confirmar",
+  direccion: "",
+  mapa: "",                 // enlace de Google Maps, ej. "https://maps.app.goo.gl/..."
+
+  // WhatsApp donde llegan las confirmaciones: código de país + número, sin + ni espacios.
+  // Ej. Bolivia: "59170000000"
+  whatsapp: "",
+  confirmarAntesDe: "13 de marzo de 2027",
+
+  capacidad: 120,
+  dressCode: "Look de granja: cuadritos, overoles, sombreros de paja y colores de campo.",
+  regalo: "Tu presencia es nuestro mejor regalo."
+};

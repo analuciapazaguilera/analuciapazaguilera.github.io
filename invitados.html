@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de invitados · Analu Farmers Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilos.css">
+<style>
+  main{max-width:1000px}
+  h1{font-family:var(--serif);margin:24px 0 4px}
+  .resumen{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+  .resumen div{background:var(--papel);border:2px solid var(--linea);border-radius:12px;padding:10px 16px;min-width:150px}
+  .resumen b{display:block;font-family:var(--serif);font-size:1.8rem}
+  .barra{height:12px;background:var(--linea);border-radius:99px;overflow:hidden;margin-top:6px}
+  .barra i{display:block;height:100%;background:var(--hoja)}
+  table{width:100%;border-collapse:collapse;background:var(--papel);border-radius:12px;overflow:hidden}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:middle}
+  th{background:var(--tierra);color:#fff;font-weight:700}
+  td.n{font-variant-numeric:tabular-nums;text-align:center}
+  .acc .btn{padding:7px 12px;margin:2px;font-size:.88rem}
+  code{font-size:.85rem}
+  @media(max-width:640px){.col-link{display:none}}
+</style>
+</head>
+<body>
+<div class="toldo"></div><div class="toldo-borde"></div>
+<main>
+  <h1>Panel de invitados</h1>
+  <p class="nota">Desde aquí envías a cada invitado su enlace personal. La lista se edita en <code>assets/invitados.js</code>.</p>
+  <div class="resumen">
+    <div>Invitaciones<b id="r-inv">0</b></div>
+    <div>Personas<b id="r-per">0</b><div class="barra"><i id="r-barra"></i></div><small id="r-meta"></small></div>
+    <div>Lugares libres<b id="r-lib">0</b></div>
+  </div>
+  <p><input id="buscar" placeholder="Buscar invitado…" style="width:100%;max-width:360px"></p>
+  <table>
+    <thead><tr><th>#</th><th>Invitado</th><th>Pases</th><th class="col-link">Enlace</th><th>Enviar</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/invitados.js"></script>
+<script>
+(function(){
+  var E = window.EVENTO, L = window.INVITADOS || [];
+  var base = location.href.replace(/invitados\.html.*$/, "");
+  var personas = L.reduce(function(s,g){ return s + (g.pases||1); }, 0);
+  document.getElementById("r-inv").textContent = L.length;
+  document.getElementById("r-per").textContent = personas;
+  document.getElementById("r-lib").textContent = Math.max(0, E.capacidad - personas);
+  document.getElementById("r-meta").textContent = "meta: " + E.capacidad;
+  document.getElementById("r-barra").style.width = Math.min(100, personas / E.capacidad * 100) + "%";
+
+  function enlace(g){ return base + "?i=" + encodeURIComponent(g.id); }
+  function mensaje(g){
+    return "¡Hola " + g.nombre + "! 🍓 Te invitamos al " + E.tema + ": el primer cumpleaños de " + E.apodo +
+      ". Aquí está tu invitación: " + enlace(g);
+  }
+  var tb = document.getElementById("filas");
+  L.forEach(function(g, i){
+    var tr = document.createElement("tr");
+    tr.dataset.q = (g.nombre + " " + g.id).toLowerCase();
+    tr.innerHTML = "<td class='n'>"+(i+1)+"</td><td></td><td class='n'>"+(g.pases||1)+
+      "</td><td class='col-link'><code></code></td><td class='acc'></td>";
+    tr.children[1].textContent = g.nombre;
+    tr.children[3].firstChild.textContent = "?i=" + g.id;
+    var wa = document.createElement("a");
+    wa.className = "btn btn-si"; wa.target = "_blank"; wa.textContent = "WhatsApp";
+    wa.href = "https://wa.me/" + (g.telefono||"") + "?text=" + encodeURIComponent(mensaje(g));
+    var cp = document.createElement("button");
+    cp.className = "btn btn-no"; cp.textContent = "Copiar";
+    cp.onclick = function(){ navigator.clipboard.writeText(mensaje(g)).then(function(){ cp.textContent = "¡Copiado!"; setTimeout(function(){ cp.textContent = "Copiar"; }, 1500); }); };
+    var ver = document.createElement("a");
+    ver.className = "btn btn-sec"; ver.textContent = "Ver"; ver.target = "_blank"; ver.href = enlace(g);
+    tr.children[4].append(wa, cp, ver);
+    tb.appendChild(tr);
+  });
+  var ids = {}; L.forEach(function(g){ if (ids[g.id]) alert("ID repetido: " + g.id); ids[g.id] = 1; });
+  document.getElementById("buscar").oninput = function(e){
+    var q = e.target.value.toLowerCase();
+    tb.querySelectorAll("tr").forEach(function(tr){ tr.style.display = tr.dataset.q.indexOf(q) > -1 ? "" : "none"; });
+  };
+})();
+</script>
+</body>
+</html>

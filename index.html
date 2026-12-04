@@ -1,1 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Analu Farmers Market · Mi primer añito</title>
+<meta property="og:title" content="Analu Farmers Market · ¡Mi primer añito!">
+<meta property="og:description" content="Estás invitado al primer cumpleaños de Ana Lucía.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+<div class="toldo"></div><div class="toldo-borde"></div>
+<main>
+  <header class="letrero">
+    <p class="chico">Bienvenidos a</p>
+    <h1><span data-t="apodo">Analu</span><br>Farmers Market<span>Cosecha 2026 · 2027</span></h1>
+    <div class="edad">¡Mi primer añito!</div>
+  </header>
+  <p class="frutas" aria-hidden="true">🍎🥕🍓🌽🍐🥬</p>
 
+  <section class="saludo">
+    <h2 id="saludo-nombre">¡Hola!</h2>
+    <p>Te invitamos a celebrar el primer cumpleaños de <b data-t="bebe">Ana Lucía</b>.</p>
+    <div id="pases" class="pases oculto"></div>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Falta poquito para la feria</h3>
+    <div class="cuenta" id="cuenta">
+      <div><b id="cd-d">–</b><small>días</small></div>
+      <div><b id="cd-h">–</b><small>horas</small></div>
+      <div><b id="cd-m">–</b><small>min</small></div>
+      <div><b id="cd-s">–</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Detalles del puesto</h3>
+    <div class="cajas">
+      <div class="caja"><div class="et">Fecha</div><div class="val" data-t="fechaTexto"></div></div>
+      <div class="caja"><div class="et">Hora</div><div class="val" data-t="horaTexto"></div></div>
+      <div class="caja"><div class="et">Lugar</div><div class="val" data-t="lugar"></div>
+        <div class="nota" data-t="direccion"></div>
+        <a id="mapa" class="oculto" target="_blank" rel="noopener">Ver en el mapa →</a></div>
+    </div>
+    <p class="nota" style="margin-top:14px"><b>Vestimenta:</b> <span data-t="dressCode"></span><br>
+      <span data-t="regalo"></span></p>
+  </section>
+
+  <section class="tarjeta" id="rsvp">
+    <h3>¿Nos acompañas?</h3>
+    <p>Por favor confírmanos antes del <b data-t="confirmarAntesDe"></b>.</p>
+    <div class="campo" id="campo-nombre">
+      <label for="nombre">Tu nombre</label><br>
+      <input id="nombre" placeholder="Nombre y apellido" style="width:100%;max-width:360px">
+    </div>
+    <div class="campo">
+      <label for="cuantos">¿Cuántas personas asistirán?</label><br>
+      <select id="cuantos"></select>
+    </div>
+    <div class="centro">
+      <button class="btn btn-si" id="btn-si">🧺 ¡Sí, ahí estaremos!</button>
+      <button class="btn btn-no" id="btn-no">No podremos ir</button>
+    </div>
+    <p id="aviso-wa" class="aviso oculto">Falta configurar el número de WhatsApp para confirmaciones (en <code>assets/config.js</code>).</p>
+  </section>
+
+  <footer>
+    <p class="firma">Con amor,</p>
+    <p><span id="padres"></span><br>y la cumpleañera 🍓</p>
+  </footer>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/invitados.js"></script>
+<script src="assets/invitacion.js"></script>
+</body>
+</html>
