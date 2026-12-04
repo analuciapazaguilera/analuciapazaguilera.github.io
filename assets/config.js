@@ -24,7 +24,7 @@ window.EVENTO = {
 
   // Dirección de la aplicación web de Apps Script que guarda las respuestas en la hoja.
   // Si está vacía, las respuestas se mandan por WhatsApp.
-  rsvpUrl: "",
+  rsvpUrl: "https://script.google.com/macros/s/AKfycbxYdND17m1hcDENSQyUv6-O2dCCktd7tdPyQZUB7Vx6hZqFujZsRi3pDgQfSYryWfTK/exec",
   confirmarAntesDe: "13 de marzo de 2027",
 
   capacidad: 120,
