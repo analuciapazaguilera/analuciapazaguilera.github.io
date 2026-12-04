@@ -21,6 +21,10 @@ window.EVENTO = {
   // WhatsApp donde llegan las confirmaciones: código de país + número, sin + ni espacios.
   // Ej. Bolivia: "59170000000"
   whatsapp: "",
+
+  // Dirección de la aplicación web de Apps Script que guarda las respuestas en la hoja.
+  // Si está vacía, las respuestas se mandan por WhatsApp.
+  rsvpUrl: "",
   confirmarAntesDe: "13 de marzo de 2027",
 
   capacidad: 120,
