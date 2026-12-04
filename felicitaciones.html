@@ -7,7 +7,7 @@
 <title>Felicitaciones para Analu · Analu Farmers Market</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilos.css?v=202612040539">
+<link rel="stylesheet" href="assets/estilos.css?v=202612040544">
 </head>
 <body class="priv" data-menu="felicitaciones" data-frutas="8">
 <div class="toldo"></div><div class="toldo-borde"></div>
@@ -40,10 +40,10 @@
     <div class="muro" id="muro"></div>
   </div>
 </main>
-<script src="assets/config.js?v=202612040539"></script>
-<script src="assets/menu.js?v=202612040539"></script>
-<script src="assets/efectos.js?v=202612040539"></script>
-<script src="assets/panel-datos.js?v=202612040539"></script>
+<script src="assets/config.js?v=202612040544"></script>
+<script src="assets/menu.js?v=202612040544"></script>
+<script src="assets/efectos.js?v=202612040544"></script>
+<script src="assets/panel-datos.js?v=202612040544"></script>
 <script>
 (function () {
   var P = window.PanelDatos, el = P.el, $ = function (id) { return document.getElementById(id); };
@@ -55,10 +55,10 @@
     if (!lista.length) { m.appendChild(el("p", "vacio", notas.length ? "Ninguna felicitación coincide con la búsqueda." : "Todavía no llegaron felicitaciones.")); return; }
     lista.forEach(function (f) {
       var c = el("article", "felicitacion"), de = el("div", "de"), b = el("span", "badge"), i = el("i");
-      i.style.background = f.respuesta === "Sí" ? "#5a8f2e" : "#d9622b";
+      i.style.background = f.respuesta === "Sí" ? "#74b356" : "#ee8459";
       b.append(i, document.createTextNode(f.respuesta === "Sí" ? "Asistirá" : "No podrá ir"));
       de.append(el("b", null, f.nombre), el("span", null, P.fecha(f.fecha, true)), b);
-      var fondos = ["#fff3c4", "#ffe0e8", "#d8f2ff", "#e3f7d9", "#ffe6cf", "#ece4ff"], n = lista.indexOf(f);
+      var fondos = ["#fffbe6", "#fff0f4", "#f0faff", "#effaf3", "#fff4ea", "#f6f0ff"], n = lista.indexOf(f);
       c.style.setProperty("--fondo", fondos[n % fondos.length]);
       c.style.setProperty("--giro", ([-1.6, 1.2, -0.6, 1.8, -1.1, 0.7][n % 6]) + "deg");
       c.append(el("blockquote", null, f.nota), de); m.appendChild(c);
