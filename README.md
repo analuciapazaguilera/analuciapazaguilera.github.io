@@ -25,3 +25,7 @@ Las confirmaciones llegan como mensaje de WhatsApp al número configurado.
 - `dashboard.html`: cuántos vieron su invitación, aceptaron, rechazaron y quiénes aún no la ven.
 - `felicitaciones.html`: las notas de felicitación ordenadas por fecha, con búsqueda e impresión.
 - Las dos piden la **clave del panel**, que se pone en la hoja con el menú *Cumple Analu → Cambiar la clave del panel*.
+
+## Al publicar cambios
+Los archivos de `assets/` llevan `?v=AAAAMMDDhhmm` en cada página para que el navegador no use una copia vieja.
+Después de cambiar algo en `assets/`, actualiza ese número en todos los `.html`.
