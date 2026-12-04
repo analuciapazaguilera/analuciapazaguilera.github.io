@@ -14,7 +14,6 @@
   var q = new URLSearchParams(location.search), id = q.get("i");
   var inv = id && L.find(function (g) { return g.id.toLowerCase() === id.toLowerCase(); });
   if (!E.mostrarOrganizacion || inv) $("bloque-org").remove();
-  else if (E.hojaOrganizacion) $("hoja").href = E.hojaOrganizacion; else $("hoja").remove();
   if (inv) {
     $("saludo-nombre").textContent = "¡Hola, " + inv.nombre + "!";
     document.title = inv.nombre + " · " + document.title;

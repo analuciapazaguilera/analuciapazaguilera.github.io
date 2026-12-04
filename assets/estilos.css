@@ -113,3 +113,22 @@ textarea{width:100%;resize:vertical;min-height:110px;display:block;margin-top:4p
   .nav-priv,.herr,.toldo,.toldo-borde,.actualizado,footer{display:none!important}
   body{background:#fff}.felicitacion{box-shadow:none}
 }
+
+/* ===== Menú de navegación ===== */
+.menu{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:8px max(18px,calc((100% - 1040px)/2));background:rgba(253,250,244,.96);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+.menu .marca{font-family:var(--script);font-size:1.9rem;color:var(--terracota);text-decoration:none;line-height:1;margin-right:auto}
+.menu ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.menu ul a{display:block;padding:7px 13px;border-radius:999px;color:var(--texto);text-decoration:none;font-size:.93rem}
+.menu ul a:hover{background:var(--arena)}
+.menu ul a.activo{background:var(--terracota);color:#fff}
+.menu ul a.externo{color:var(--oliva)}
+.menu-btn{display:none;font:inherit;font-size:.95rem;padding:7px 16px;border-radius:999px;border:1px solid var(--linea);background:#fff;color:var(--texto);cursor:pointer}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .menu ul{display:none;width:100%;flex-direction:column;padding:6px 0 4px}
+  .menu.abierto ul{display:flex}
+  .menu ul a{padding:11px 14px;border-radius:12px;font-size:1rem}
+}
+@media print{.menu{display:none!important}}

@@ -8,7 +8,6 @@
 
   $("padres").textContent = E.padres.join(" y ");
   $("r-cap").textContent = E.capacidad;
-  if (E.hojaOrganizacion) $("hoja").href = E.hojaOrganizacion; else $("hoja").remove();
 
   // Estado de trabajo: lo guardado en el navegador o el archivo original
   var datos = guardado || P.categorias.map(function (cat) {
