@@ -29,3 +29,9 @@ Las confirmaciones llegan como mensaje de WhatsApp al número configurado.
 ## Al publicar cambios
 Los archivos de `assets/` llevan `?v=AAAAMMDDhhmm` en cada página para que el navegador no use una copia vieja.
 Después de cambiar algo en `assets/`, actualiza ese número en todos los `.html`.
+
+## Vista previa al compartir (Open Graph)
+
+Cada página tiene etiquetas `og:` y `twitter:` en su `<head>`. La imagen es `assets/og.jpg` (1200×630).
+Si cambias la imagen, súbele el número en `og.jpg?v=1` (a `?v=2`, etc.) en las cinco páginas para que
+WhatsApp y Facebook dejen de mostrar la vieja.
