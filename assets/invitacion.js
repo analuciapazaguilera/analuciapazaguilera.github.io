@@ -17,6 +17,30 @@
   if (inv) {
     $("saludo-nombre").textContent = "¡Hola, " + inv.nombre + "!";
     document.title = inv.nombre + " · " + document.title;
+    sobre(inv.nombre);
+  }
+  // Sobre que se abre en 3D antes de mostrar la invitación
+  function sobre(nombre) {
+    var capa = document.createElement("div"); capa.className = "sobre-capa"; capa.setAttribute("role", "button");
+    capa.setAttribute("tabindex", "0"); capa.setAttribute("aria-label", "Abrir la invitación");
+    var s = document.createElement("div"); s.className = "sobre";
+    var carta = document.createElement("div"); carta.className = "sobre-carta";
+    var para = document.createElement("small"); para.textContent = "Para";
+    var b = document.createElement("b"); b.textContent = nombre;
+    carta.append(para, b);
+    ["sobre-fondo"].forEach(function (c) { var d = document.createElement("div"); d.className = c; s.appendChild(d); });
+    s.appendChild(carta);
+    ["sobre-frente", "sobre-tapa"].forEach(function (c) { var d = document.createElement("div"); d.className = c; s.appendChild(d); });
+    var sello = document.createElement("div"); sello.className = "sello"; sello.textContent = "A"; s.appendChild(sello);
+    var txt = document.createElement("p"); txt.textContent = "Toca para abrir tu invitación";
+    capa.append(s, txt); document.body.appendChild(capa); document.body.style.overflow = "hidden";
+    var abierto = false;
+    function abrir() {
+      if (abierto) return; abierto = true; s.classList.add("abierto"); txt.textContent = "¡Bienvenido a la feria!";
+      setTimeout(function () { capa.classList.add("fuera"); document.body.style.overflow = ""; if (window.Efectos) Efectos.confeti(90); }, 2300);
+      setTimeout(function () { capa.remove(); }, 3000);
+    }
+    capa.onclick = abrir; capa.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } };
   }
   function llamar(datos) {
     return fetch(E.rsvpUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -35,12 +59,15 @@
 
   // Cuenta regresiva
   var fiesta = new Date(E.fecha).getTime();
+  function poner(id, v) {
+    var el = $(id), t = String(v);
+    if (el.textContent === t) return;
+    el.textContent = t; el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
+  }
   function tic() {
     var r = Math.max(0, fiesta - Date.now()) / 1000;
-    $("cd-d").textContent = Math.floor(r / 86400);
-    $("cd-h").textContent = Math.floor(r % 86400 / 3600);
-    $("cd-m").textContent = Math.floor(r % 3600 / 60);
-    $("cd-s").textContent = Math.floor(r % 60);
+    poner("cd-d", Math.floor(r / 86400)); poner("cd-h", Math.floor(r % 86400 / 3600));
+    poner("cd-m", Math.floor(r % 3600 / 60)); poner("cd-s", Math.floor(r % 60));
   }
   tic(); setInterval(tic, 1000);
 
@@ -70,7 +97,10 @@
   form.onsubmit = function (ev) {
     ev.preventDefault(); $("error").classList.add("oculto");
     var datos = { tipo: "respuesta", codigo: inv.id, asiste: asiste() ? "si" : "no", nota: $("nota").value.trim() };
-    function listo() { localStorage.setItem(CLAVE, JSON.stringify(datos)); mostrarGracias(datos); }
+    function listo() {
+      localStorage.setItem(CLAVE, JSON.stringify(datos)); mostrarGracias(datos);
+      if (datos.asiste === "si" && window.Efectos) Efectos.confeti(180);
+    }
 
     if (E.rsvpUrl) {
       $("enviar").disabled = true; $("enviar").textContent = "Enviando…";

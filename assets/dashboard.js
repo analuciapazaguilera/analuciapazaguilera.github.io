@@ -27,6 +27,7 @@
 
     // KPIs
     var k = $("kpis"); k.innerHTML = "";
+    var acentos = ["#ffc93c", "#5ec3f0", "#5a8f2e", "#d9622b", "#eadfcf"], ti = 0;
     [["Invitaciones", total, "meta: " + E.capacidad, null],
      ["Vieron su invitación", vieron, pct(vieron, total) + " · " + aperturas + " aperturas en total", null],
      ["Aceptaron", c.acepto, pct(c.acepto, total) + " de las invitaciones", "acepto"],
@@ -36,8 +37,10 @@
       var d = el("div", "tile"), l = el("div", "lbl");
       if (t[3]) { var sw = el("span", "sw"); sw.style.background = COLOR[t[3]].color; if (t[3] === "sinver") sw.style.border = "1px solid #cdbfa9"; l.appendChild(sw); }
       l.appendChild(document.createTextNode(t[0]));
-      d.append(l, el("div", "val", t[1].toLocaleString("es-BO")), el("div", "sub", t[2]));
-      k.appendChild(d);
+      var v = el("div", "val", "0");
+      d.style.setProperty("--acento", acentos[ti++]);
+      d.append(l, v, el("div", "sub", t[2]));
+      k.appendChild(d); Efectos.contar(v, t[1]);
     });
 
     // Barra segmentada
@@ -85,6 +88,7 @@
       bt.onclick = function () { filtro = f[0]; pintar(d); }; ch.appendChild(bt);
     });
     todos();
+    Efectos.revelar();
   }
 
   function todos() {

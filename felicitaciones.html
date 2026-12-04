@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Felicitaciones para Analu · Analu Farmers Market</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilos.css?v=202612040532">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilos.css?v=202612040539">
 </head>
-<body class="priv" data-menu="felicitaciones">
+<body class="priv" data-menu="felicitaciones" data-frutas="8">
 <div class="toldo"></div><div class="toldo-borde"></div>
 <main>
   <header class="priv-top">
@@ -40,9 +40,10 @@
     <div class="muro" id="muro"></div>
   </div>
 </main>
-<script src="assets/config.js?v=202612040532"></script>
-<script src="assets/menu.js?v=202612040532"></script>
-<script src="assets/panel-datos.js?v=202612040532"></script>
+<script src="assets/config.js?v=202612040539"></script>
+<script src="assets/menu.js?v=202612040539"></script>
+<script src="assets/efectos.js?v=202612040539"></script>
+<script src="assets/panel-datos.js?v=202612040539"></script>
 <script>
 (function () {
   var P = window.PanelDatos, el = P.el, $ = function (id) { return document.getElementById(id); };
@@ -57,8 +58,12 @@
       i.style.background = f.respuesta === "Sí" ? "#5a8f2e" : "#d9622b";
       b.append(i, document.createTextNode(f.respuesta === "Sí" ? "Asistirá" : "No podrá ir"));
       de.append(el("b", null, f.nombre), el("span", null, P.fecha(f.fecha, true)), b);
+      var fondos = ["#fff3c4", "#ffe0e8", "#d8f2ff", "#e3f7d9", "#ffe6cf", "#ece4ff"], n = lista.indexOf(f);
+      c.style.setProperty("--fondo", fondos[n % fondos.length]);
+      c.style.setProperty("--giro", ([-1.6, 1.2, -0.6, 1.8, -1.1, 0.7][n % 6]) + "deg");
       c.append(el("blockquote", null, f.nota), de); m.appendChild(c);
     });
+    Efectos.revelar(m);
   }
   document.querySelectorAll("[data-orden]").forEach(function (bt) {
     bt.onclick = function () {
