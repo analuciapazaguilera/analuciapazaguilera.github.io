@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard · Analu Farmers Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body class="priv">
+<div class="toldo"></div><div class="toldo-borde"></div>
+<main>
+  <header class="priv-top">
+    <div><p class="script">Analu's Farmers Market</p><h1>Dashboard de invitaciones</h1></div>
+    <nav class="nav-priv">
+      <a href="./">Portada</a><a class="activo" href="dashboard.html">Dashboard</a>
+      <a href="felicitaciones.html">Felicitaciones</a><a href="invitados.html">Enviar invitaciones</a>
+    </nav>
+  </header>
+
+  <section class="tarjeta acceso" id="acceso">
+    <h3><em>Solo</em> para los papás</h3>
+    <form id="form-clave">
+      <label for="clave">Clave del panel</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button class="btn btn-si" id="btn-clave" type="submit">Entrar</button>
+    </form>
+    <p id="error-clave" class="aviso oculto" role="alert"></p>
+  </section>
+
+  <div id="contenido" class="oculto">
+    <p class="actualizado"><span id="generado"></span> · <button class="btn btn-no" id="actualizar" style="padding:4px 12px;margin:0">Actualizar</button>
+      <button class="btn btn-no" id="salir" style="padding:4px 12px;margin:0">Salir</button></p>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="tarjeta">
+      <h3><em>Estado</em> de las invitaciones</h3>
+      <div class="estado" id="barra" role="img"></div>
+      <div class="leyenda" id="leyenda"></div>
+    </section>
+
+    <section class="tarjeta">
+      <h3><em>Aún</em> no han visto su invitación <span id="n-sinver" class="nota"></span></h3>
+      <div class="scroll-x"><table class="tabla-priv"><thead><tr><th>Invitado</th><th>Grupo</th><th>Invitación enviada</th><th></th></tr></thead>
+      <tbody id="t-sinver"></tbody></table></div>
+    </section>
+
+    <section class="tarjeta">
+      <h3><em>Vieron</em> pero no respondieron <span id="n-sinresp" class="nota"></span></h3>
+      <div class="scroll-x"><table class="tabla-priv"><thead><tr><th>Invitado</th><th>Grupo</th><th>Última apertura</th><th style="text-align:right">Aperturas</th></tr></thead>
+      <tbody id="t-sinresp"></tbody></table></div>
+    </section>
+
+    <section class="tarjeta">
+      <h3><em>Todos</em> los invitados</h3>
+      <div class="chips" id="chips"></div>
+      <input id="buscar" placeholder="Buscar invitado…" style="width:100%;max-width:360px;margin-bottom:10px">
+      <div class="scroll-x"><table class="tabla-priv"><thead><tr><th>Invitado</th><th>Grupo</th><th>Estado</th><th>Última apertura</th><th style="text-align:right">Aperturas</th></tr></thead>
+      <tbody id="t-todos"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<div class="tip oculto" id="tip"></div>
+<script src="assets/config.js"></script>
+<script src="assets/panel-datos.js"></script>
+<script src="assets/dashboard.js"></script>
+</body>
+</html>

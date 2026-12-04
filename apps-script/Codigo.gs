@@ -5,6 +5,8 @@
  *                 última apertura y se suma 1 a la cantidad de aperturas.
  *  - "respuesta": el invitado respondió. Se agrega una fila en "Confirmaciones"
  *                 (con su nota de felicitación) y se actualiza su respuesta en "Invitados".
+ *  - "panel":     el dashboard y la página de felicitaciones piden los datos.
+ *                 Solo responde si llega la clave del panel (menú "Cumple Analu" de la hoja).
  * Solo se aceptan códigos que estén en la pestaña "Invitados".
  *
  * Se pega en la hoja de Google: Extensiones > Apps Script.
@@ -22,6 +24,12 @@ function doPost(e) {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     const libro = SpreadsheetApp.getActiveSpreadsheet();
     const invitados = libro.getSheetByName(HOJA_INVITADOS);
+
+    if (d.tipo === 'panel') {
+      const clave = PropertiesService.getScriptProperties().getProperty('CLAVE_PANEL');
+      if (!clave || String(d.clave || '') !== clave) return responder({ ok: false, error: 'Clave incorrecta' });
+      return responder(datosPanel(libro));
+    }
 
     const invitado = buscar(invitados, d.codigo);
     if (!invitado) return responder({ ok: false, error: 'Invitación no encontrada' });
@@ -51,6 +59,46 @@ function doPost(e) {
 
 function doGet() {
   return responder({ ok: true, servicio: 'Invitaciones del cumple de Analu' });
+}
+
+// Datos para el dashboard y la página de felicitaciones
+function datosPanel(libro) {
+  const hi = libro.getSheetByName(HOJA_INVITADOS);
+  const ni = hi.getLastRow() - 1;
+  const invitados = (ni > 0 ? hi.getRange(2, 1, ni, COL_APERTURAS).getValues() : [])
+    .filter(function (f) { return String(f[0]).trim() && String(f[1]).trim(); })
+    .map(function (f) {
+      return {
+        codigo: String(f[0]).trim(), nombre: String(f[1]), celular: String(f[2] || ''), grupo: String(f[3] || ''),
+        enviada: f[4] === true, respuesta: String(f[COL_RESPUESTA - 1] || 'Pendiente'),
+        ultimaApertura: f[COL_ULTIMA_APERTURA - 1] instanceof Date ? f[COL_ULTIMA_APERTURA - 1].toISOString() : '',
+        aperturas: Number(f[COL_APERTURAS - 1]) || 0
+      };
+    });
+  const hc = libro.getSheetByName(HOJA_CONFIRMACIONES);
+  const nc = hc.getLastRow() - 1;
+  const felicitaciones = (nc > 0 ? hc.getRange(2, 1, nc, 5).getValues() : [])
+    .filter(function (f) { return f[0] instanceof Date; })
+    .map(function (f) {
+      return { fecha: f[0].toISOString(), codigo: String(f[1]), nombre: String(f[2]), respuesta: String(f[3]), nota: String(f[4] || '') };
+    });
+  return { ok: true, invitados: invitados, felicitaciones: felicitaciones, generado: new Date().toISOString() };
+}
+
+// Menú en la hoja para poner la clave del dashboard
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Cumple Analu').addItem('Cambiar la clave del panel', 'configurarClave').addToUi();
+}
+
+function configurarClave() {
+  const ui = SpreadsheetApp.getUi();
+  const r = ui.prompt('Clave del panel',
+    'Escribe la clave para entrar al dashboard y a las felicitaciones (mínimo 8 caracteres):', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const clave = r.getResponseText().trim();
+  if (clave.length < 8) { ui.alert('La clave debe tener al menos 8 caracteres.'); return; }
+  PropertiesService.getScriptProperties().setProperty('CLAVE_PANEL', clave);
+  ui.alert('Listo. Usa esta clave para entrar al dashboard y a las felicitaciones.');
 }
 
 // Devuelve { fila, codigo, nombre } del invitado con ese código, o null

@@ -20,3 +20,8 @@ Las confirmaciones llegan como mensaje de WhatsApp al número configurado.
 - `apps-script/Codigo.gs` se pega en la hoja de Google (Extensiones > Apps Script) y se publica como aplicación web.
   Guarda cada respuesta en la pestaña **Confirmaciones** y actualiza la pestaña **Invitados** (respuesta, última apertura y aperturas).
 - La dirección de la aplicación web va en `rsvpUrl` de `assets/config.js`.
+
+## Dashboard y felicitaciones (privados)
+- `dashboard.html`: cuántos vieron su invitación, aceptaron, rechazaron y quiénes aún no la ven.
+- `felicitaciones.html`: las notas de felicitación ordenadas por fecha, con búsqueda e impresión.
+- Las dos piden la **clave del panel**, que se pone en la hoja con el menú *Cumple Analu → Cambiar la clave del panel*.

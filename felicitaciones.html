@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Felicitaciones para Analu · Analu Farmers Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body class="priv">
+<div class="toldo"></div><div class="toldo-borde"></div>
+<main>
+  <header class="priv-top">
+    <div><p class="script">Para Analu, con cariño</p><h1>Felicitaciones <span id="n-fel" class="nota"></span></h1></div>
+    <nav class="nav-priv">
+      <a href="./">Portada</a><a href="dashboard.html">Dashboard</a>
+      <a class="activo" href="felicitaciones.html">Felicitaciones</a><a href="invitados.html">Enviar invitaciones</a>
+    </nav>
+  </header>
+
+  <section class="tarjeta acceso" id="acceso">
+    <h3><em>Solo</em> para los papás</h3>
+    <form id="form-clave">
+      <label for="clave">Clave del panel</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button class="btn btn-si" id="btn-clave" type="submit">Entrar</button>
+    </form>
+    <p id="error-clave" class="aviso oculto" role="alert"></p>
+  </section>
+
+  <div id="contenido" class="oculto">
+    <p class="actualizado"><span id="generado"></span> · <button class="btn btn-no" id="actualizar" style="padding:4px 12px;margin:0">Actualizar</button>
+      <button class="btn btn-no" id="salir" style="padding:4px 12px;margin:0">Salir</button></p>
+    <div class="herr">
+      <div class="chips" style="margin:0">
+        <button type="button" class="activo" data-orden="desc">Más recientes primero</button>
+        <button type="button" data-orden="asc">Más antiguas primero</button>
+      </div>
+      <input id="buscar" placeholder="Buscar por nombre o palabra…">
+      <button class="btn btn-no" type="button" onclick="window.print()" style="margin:0">Imprimir</button>
+    </div>
+    <div class="muro" id="muro"></div>
+  </div>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/panel-datos.js"></script>
+<script>
+(function () {
+  var P = window.PanelDatos, el = P.el, $ = function (id) { return document.getElementById(id); };
+  var orden = "desc", notas = [];
+  function pintar() {
+    var q = $("buscar").value.toLowerCase(), m = $("muro"); m.innerHTML = "";
+    var lista = notas.filter(function (f) { return (f.nombre + " " + f.nota).toLowerCase().indexOf(q) > -1; })
+      .sort(function (a, b) { return orden === "desc" ? (a.fecha < b.fecha ? 1 : -1) : (a.fecha > b.fecha ? 1 : -1); });
+    if (!lista.length) { m.appendChild(el("p", "vacio", notas.length ? "Ninguna felicitación coincide con la búsqueda." : "Todavía no llegaron felicitaciones.")); return; }
+    lista.forEach(function (f) {
+      var c = el("article", "felicitacion"), de = el("div", "de"), b = el("span", "badge"), i = el("i");
+      i.style.background = f.respuesta === "Sí" ? "#5a8f2e" : "#d9622b";
+      b.append(i, document.createTextNode(f.respuesta === "Sí" ? "Asistirá" : "No podrá ir"));
+      de.append(el("b", null, f.nombre), el("span", null, P.fecha(f.fecha, true)), b);
+      c.append(el("blockquote", null, f.nota), de); m.appendChild(c);
+    });
+  }
+  document.querySelectorAll("[data-orden]").forEach(function (bt) {
+    bt.onclick = function () {
+      orden = bt.dataset.orden;
+      document.querySelectorAll("[data-orden]").forEach(function (x) { x.classList.toggle("activo", x === bt); });
+      pintar();
+    };
+  });
+  $("buscar").oninput = pintar;
+  P.iniciar(function (d) {
+    notas = d.felicitaciones.filter(function (f) { return f.nota.trim(); });
+    $("n-fel").textContent = "(" + notas.length + ")";
+    $("generado").textContent = "Datos de la hoja al " + P.fecha(d.generado, true);
+    pintar();
+  });
+})();
+</script>
+</body>
+</html>
