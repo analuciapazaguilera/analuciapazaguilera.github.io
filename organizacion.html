@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Organización y presupuesto · Analu Farmers Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilos.css">
+<style>
+  main{max-width:980px}
+  .top{text-align:center;padding-top:26px}
+  .top .script{font-family:var(--script);font-size:3rem;color:var(--terracota);margin:0;line-height:1}
+  .top h1{font-family:var(--serif);font-size:2.2rem;margin:0}
+  .volver{display:inline-block;margin-top:8px;font-size:.92rem}
+  .paleta{display:flex;gap:10px;flex-wrap:wrap}
+  .paleta div{flex:1;min-width:92px;border-radius:12px;padding:44px 10px 8px;font-size:.78rem;color:var(--texto);border:1px solid var(--linea)}
+  .ideas{columns:2 260px;column-gap:28px;margin:0;padding-left:18px}
+  .ideas li{margin-bottom:6px;break-inside:avoid}
+  .resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .resumen .caja b{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1.1}
+  .barra{height:8px;background:var(--linea);border-radius:99px;overflow:hidden;margin-top:6px}
+  .barra i{display:block;height:100%;background:var(--salvia)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:7px 6px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:middle}
+  th{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--suave);font-weight:500}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  td input{width:100%;padding:6px 8px}
+  td:first-child{min-width:260px;width:42%}
+  td:nth-child(2) input{max-width:80px}
+  td input[type=number]{max-width:110px;text-align:right}
+  td select{padding:6px 8px}
+  .cat h4{font-family:var(--serif);font-size:1.35rem;margin:22px 0 4px;display:flex;justify-content:space-between;gap:10px}
+  .cat h4 span{color:var(--terracota)}
+  .est-pagado{background:#e7eedc}.est-reservado{background:#f3ead7}.est-cotizado{background:#fbf1e6}
+  .tabla{overflow-x:auto}
+  .pend{list-style:none;padding:0;margin:0}
+  .pend li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linea)}
+  .pend input{width:20px;height:20px;accent-color:var(--salvia)}
+  .pend .f{font-variant-numeric:tabular-nums;color:var(--suave);min-width:96px;font-size:.92rem}
+  .pend .hecho span{text-decoration:line-through;color:var(--suave)}
+  .pend .vencido .f{color:var(--terracota);font-weight:500}
+  @media(max-width:640px){.col-pag{display:none}}
+</style>
+</head>
+<body>
+<div class="toldo"></div><div class="toldo-borde"></div>
+<main>
+  <header class="top">
+    <p class="script">Analu's Farmers Market</p>
+    <h1>Organización y presupuesto</h1>
+    <a class="volver" href="./">← Volver a la portada</a>
+  </header>
+
+  <section class="tarjeta">
+    <h3><em>El</em> concepto</h3>
+    <p>Un mercadito de campo elegante: un puesto con toldo de rayas y arco, canastas de mimbre llenas de frutas y verduras de verdad,
+      globos en tonos tierra, alfombras de yute y mesas largas con caminos de cuadritos, flores silvestres y lámparas de mimbre.</p>
+    <div class="paleta">
+      <div style="background:#fbf6ee">Crema<br>#FBF6EE</div>
+      <div style="background:#ecdfcc">Arena<br>#ECDFCC</div>
+      <div style="background:#e3a27f">Durazno<br>#E3A27F</div>
+      <div style="background:#c9774f;color:#fff">Terracota<br>#C9774F</div>
+      <div style="background:#9aa67e;color:#fff">Salvia<br>#9AA67E</div>
+      <div style="background:#b58b5e;color:#fff">Madera<br>#B58B5E</div>
+    </div>
+    <h4 style="font-family:var(--serif);font-size:1.25rem;margin:18px 0 6px">Ideas para el día</h4>
+    <ul class="ideas">
+      <li>Letrero «Analu's» en letra manuscrita sobre el mostrador del puesto.</li>
+      <li>Precios en pizarritas con frases: «Cosecha 2026», «Recién llegada», «Hecha con amor».</li>
+      <li>Bolsitas de malla colgadas en el puesto, que sirven de recuerdo para cada familia.</li>
+      <li>Carrito o camioncito de feria con cajoncitos como rincón de fotos.</li>
+      <li>Analu con overol de rayas para la sesión de fotos frente al puesto.</li>
+      <li>Smash cake decorado como una canasta de frutillas.</li>
+      <li>Mesa de frutas y limonadas servida como un puesto más del mercado.</li>
+      <li>Rincón de juego con cajones, canastitas y frutas de madera para los bebés.</li>
+    </ul>
+  </section>
+
+  <section class="tarjeta">
+    <h3><em>El</em> presupuesto</h3>
+    <div class="resumen">
+      <div class="caja"><div class="et">Total estimado</div><b id="r-total">–</b><small class="nota" id="r-imp"></small></div>
+      <div class="caja"><div class="et">Pagado</div><b id="r-pagado">–</b><div class="barra"><i id="r-barra"></i></div></div>
+      <div class="caja"><div class="et">Por pagar</div><b id="r-pend">–</b></div>
+      <div class="caja"><div class="et">Por invitado</div><b id="r-persona">–</b><small class="nota">sobre <span id="r-cap"></span> invitados</small></div>
+      <div class="caja"><div class="et">Por cotizar</div><b id="r-cotizar">–</b><small class="nota">conceptos sin precio</small></div>
+    </div>
+    <p class="nota" style="margin-top:14px">Escribe los precios en las casillas y los totales se calculan solos. Los cambios se guardan en este navegador.</p>
+    <div id="categorias"></div>
+    <div class="centro" style="margin-top:18px">
+      <button class="btn btn-si" id="copiar">Copiar resumen para WhatsApp</button>
+      <button class="btn btn-no" id="reiniciar">Volver a los valores originales</button>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h3><em>Lista</em> de pendientes</h3>
+    <ul class="pend" id="pendientes"></ul>
+  </section>
+
+  <footer><p class="firma">Con amor,</p><p id="padres"></p></footer>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/invitados.js"></script>
+<script src="assets/presupuesto.js"></script>
+<script src="assets/organizacion.js"></script>
+</body>
+</html>

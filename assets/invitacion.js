@@ -7,12 +7,14 @@
     if (v) el.textContent = v; else if (el.dataset.t === "direccion") el.remove();
   });
   $("padres").textContent = E.padres.join(" y ");
+  // (el bloque de organización se quita más abajo si no corresponde)
   if (E.mapa) { $("mapa").href = E.mapa; $("mapa").classList.remove("oculto"); }
 
   // Invitado personal: ?i=ID
   var id = new URLSearchParams(location.search).get("i");
   var inv = id && L.find(function (g) { return g.id.toLowerCase() === id.toLowerCase(); });
   var max = 10;
+  if (!E.mostrarOrganizacion || inv) $("bloque-org").remove();
   if (inv) {
     max = inv.pases || 1;
     $("saludo-nombre").textContent = "¡Hola, " + inv.nombre + "!";
@@ -43,7 +45,7 @@
     if (!E.whatsapp) { $("aviso-wa").classList.remove("oculto"); return; }
     var c = $("cuantos").value;
     var txt = si
-      ? "¡Hola! Soy " + quien() + " y confirmo asistencia de " + c + (c == 1 ? " persona" : " personas") + " al " + E.tema + " de " + E.apodo + " 🍓"
+      ? "¡Hola! Soy " + quien() + " y confirmo asistencia de " + c + (c == 1 ? " persona" : " personas") + " al " + E.tema + " de " + E.apodo + ""
       : "Hola, soy " + quien() + ". Lamentablemente no podremos ir al cumple de " + E.apodo + ". ¡Un abrazo grande!";
     if (inv) txt += " [" + inv.id + "]";
     window.open("https://wa.me/" + E.whatsapp + "?text=" + encodeURIComponent(txt), "_blank");

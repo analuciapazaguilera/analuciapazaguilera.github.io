@@ -1,64 +1,53 @@
 :root{
-  --crema:#fbf4e6; --papel:#fffaf0; --tierra:#7a4b2a; --tierra-osc:#4a2c17;
-  --tomate:#d9503f; --hoja:#5b8a3a; --hoja-osc:#3f6527; --sol:#f2b544;
-  --pizarra:#2f3a33; --linea:#e6d6b8;
-  --serif:"Fraunces", Georgia, serif; --mano:"Caveat", "Comic Sans MS", cursive;
-  --sans:"Nunito", system-ui, sans-serif;
+  --crema:#f7f1e7; --papel:#fdfaf4; --arena:#ecdfcc; --linea:#e4d5bf;
+  --terracota:#c9774f; --durazno:#e3a27f; --salvia:#9aa67e; --oliva:#6f7d4c;
+  --madera:#b58b5e; --texto:#4a3a2c; --suave:#8a735c;
+  --serif:"Cormorant Garamond", Georgia, serif; --script:"Great Vibes", cursive; --sans:"Jost", system-ui, sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--tierra-osc);background:var(--crema);
-  background-image:
-    linear-gradient(90deg, rgba(217,80,63,.06) 50%, transparent 50%),
-    linear-gradient(rgba(217,80,63,.06) 50%, transparent 50%);
-  background-size:28px 28px; line-height:1.55}
-a{color:var(--hoja-osc)}
-.toldo{height:64px;background:repeating-linear-gradient(90deg,var(--tomate) 0 48px,var(--papel) 48px 96px);
-  -webkit-mask:radial-gradient(24px at 24px 100%,#0000 98%,#000) 0 0/48px 100%;
-          mask:radial-gradient(24px at 24px 100%,#0000 98%,#000) 0 0/48px 100%;
-  filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}
-.toldo-borde{height:14px;background:var(--tierra)}
-main{max-width:760px;margin:0 auto;padding:0 18px 60px}
-.letrero{position:relative;margin:28px auto 0;background:var(--pizarra);color:#f6f1e4;
-  border:10px solid var(--tierra);border-radius:10px;padding:28px 22px 26px;text-align:center;
-  box-shadow:0 10px 0 rgba(74,44,23,.15)}
-.letrero:before,.letrero:after{content:"";position:absolute;top:-46px;width:4px;height:36px;background:var(--tierra)}
-.letrero:before{left:22%}.letrero:after{right:22%}
-.letrero .chico{font-family:var(--mano);font-size:1.5rem;color:var(--sol);margin:0}
-.letrero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,9vw,4.2rem);line-height:1;margin:.15em 0 .05em;letter-spacing:-.01em}
-.letrero h1 span{display:block;font-size:.42em;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#cfe3b8;margin-top:.35em}
-.letrero .edad{display:inline-block;margin-top:14px;font-family:var(--mano);font-size:1.7rem;
-  background:var(--sol);color:var(--tierra-osc);padding:2px 18px;border-radius:999px;transform:rotate(-2deg)}
-.frutas{font-size:1.7rem;letter-spacing:.35em;text-align:center;margin:18px 0 0}
-.saludo{text-align:center;margin:30px 0 6px}
-.saludo h2{font-family:var(--serif);font-size:1.9rem;margin:0}
-.saludo p{margin:.3em 0 0;font-size:1.08rem}
-.pases{display:inline-block;margin-top:10px;background:var(--hoja);color:#fff;font-weight:700;padding:6px 16px;border-radius:999px}
-.tarjeta{background:var(--papel);border:2px solid var(--linea);border-radius:14px;padding:22px;margin-top:22px;
-  box-shadow:0 6px 0 var(--linea)}
-.tarjeta h3{font-family:var(--serif);font-size:1.4rem;margin:0 0 12px;color:var(--tomate)}
+body{margin:0;font-family:var(--sans);font-weight:400;color:var(--texto);background:var(--crema);line-height:1.6}
+a{color:var(--terracota)}
+.toldo{height:46px;background:repeating-linear-gradient(90deg,var(--durazno) 0 36px,var(--papel) 36px 72px);
+  -webkit-mask:radial-gradient(18px at 18px 100%,#0000 98%,#000) 0 0/36px 100%;
+          mask:radial-gradient(18px at 18px 100%,#0000 98%,#000) 0 0/36px 100%}
+.toldo-borde{height:8px;background:var(--terracota)}
+main{max-width:780px;margin:0 auto;padding:0 18px 64px}
+.hero{text-align:center;padding-top:22px}
+.puesto{width:100%;max-width:600px;height:auto;display:block;margin:0 auto}
+.hero .script{font-family:var(--script);font-size:clamp(2.4rem,9vw,3.6rem);color:var(--terracota);line-height:1;margin:6px 0 0}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,5vw,2.3rem);margin:.1em 0 0;letter-spacing:.02em}
+.hero .sub{letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;color:var(--suave);margin:.6em 0 0}
+.saludo{text-align:center;margin:28px 0 6px}
+.saludo h2{font-family:var(--serif);font-weight:600;font-size:2rem;margin:0}
+.pases{display:inline-block;margin-top:10px;background:var(--salvia);color:#fff;font-weight:500;padding:6px 18px;border-radius:999px}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:24px;margin-top:22px;
+  box-shadow:0 10px 30px -18px rgba(120,80,40,.35)}
+.tarjeta h3{font-family:var(--serif);font-weight:700;font-size:1.6rem;margin:0 0 12px;color:var(--texto)}
+.tarjeta h3 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--terracota);font-size:1.25em;margin-right:.15em}
 .cajas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.caja{background:#f4e3c4;border-radius:10px;padding:14px 16px;border-top:8px solid var(--tierra);
-  background-image:repeating-linear-gradient(180deg,transparent 0 30px,rgba(122,75,42,.12) 30px 32px)}
-.caja .et{font-family:var(--mano);font-size:1.3rem;color:var(--tierra)}
-.caja .val{font-weight:800;font-size:1.1rem}
+.caja{background:var(--crema);border-radius:14px;padding:14px 16px;border:1px solid var(--linea)}
+.caja .et{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.caja .val{font-family:var(--serif);font-weight:700;font-size:1.25rem}
 .cuenta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.cuenta div{background:var(--pizarra);color:#fff;border-radius:10px;min-width:76px;padding:10px 6px;text-align:center}
-.cuenta b{display:block;font-family:var(--serif);font-size:2rem;line-height:1}
-.cuenta small{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.cuenta div{background:var(--crema);border:1px solid var(--linea);border-radius:14px;min-width:78px;padding:10px 6px;text-align:center}
+.cuenta b{display:block;font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--terracota)}
+.cuenta small{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--suave)}
 .centro{text-align:center}
-.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;padding:13px 22px;border-radius:999px;
-  text-decoration:none;margin:6px;transition:transform .1s}
-.btn:active{transform:translateY(2px)}
-.btn-si{background:var(--hoja);color:#fff;box-shadow:0 4px 0 var(--hoja-osc)}
-.btn-no{background:#fff;color:var(--tierra-osc);border:2px solid var(--linea);box-shadow:0 4px 0 var(--linea)}
-.btn-sec{background:var(--sol);color:var(--tierra-osc);box-shadow:0 4px 0 #c98f22}
-label{font-weight:700}
-input,select{font:inherit;padding:10px 12px;border:2px solid var(--linea);border-radius:10px;background:#fff;color:inherit}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:500;padding:12px 22px;border-radius:999px;
+  text-decoration:none;margin:6px;transition:transform .1s,box-shadow .1s;letter-spacing:.02em}
+.btn:active{transform:translateY(1px)}
+.btn-si{background:var(--terracota);color:#fff}
+.btn-no{background:#fff;color:var(--texto);border:1px solid var(--linea)}
+.btn-sec{background:var(--salvia);color:#fff}
+.btn-grande{font-size:1.1rem;padding:16px 30px}
+.organizacion{text-align:center;background:linear-gradient(180deg,#fff7ef,var(--papel));border:1px dashed var(--durazno)}
+label{font-weight:500}
+input,select,textarea{font:inherit;padding:9px 12px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:inherit}
 .campo{margin:10px 0}
-.nota{font-size:.92rem;color:#8a6a50}
-.aviso{background:#fff3cd;border:2px dashed var(--sol);border-radius:10px;padding:10px 14px;font-size:.92rem}
-footer{text-align:center;margin-top:34px}
-footer .firma{font-family:var(--mano);font-size:1.6rem;margin:0}
+.nota{font-size:.92rem;color:var(--suave)}
+.aviso{background:#fff3e6;border:1px dashed var(--durazno);border-radius:12px;padding:10px 14px;font-size:.92rem}
+footer{text-align:center;margin-top:36px}
+footer .firma{font-family:var(--script);font-size:2.2rem;color:var(--terracota);margin:0}
 .oculto{display:none!important}
-@media (max-width:480px){.letrero{border-width:8px;padding:22px 14px}.cuenta div{min-width:64px}}
+@media (max-width:480px){.tarjeta{padding:18px}.cuenta div{min-width:66px}}

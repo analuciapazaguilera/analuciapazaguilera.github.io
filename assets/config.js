@@ -24,6 +24,10 @@ window.EVENTO = {
   confirmarAntesDe: "13 de marzo de 2027",
 
   capacidad: 120,
+
+  // Mientras sea proyecto: muestra el botón de "Organización y presupuesto" en la portada.
+  // Cuando se envíen las invitaciones, cámbialo a false.
+  mostrarOrganizacion: true,
   dressCode: "Look de granja: cuadritos, overoles, sombreros de paja y colores de campo.",
   regalo: "Tu presencia es nuestro mejor regalo."
 };

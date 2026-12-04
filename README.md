@@ -9,3 +9,8 @@ Papás: Roy Ruddy Paz Demiquel y María José Aguilera Cespedes.
 - `assets/invitados.js`: lista de invitados.
 
 Las confirmaciones llegan como mensaje de WhatsApp al número configurado.
+
+## Organización y presupuesto
+- `organizacion.html`: concepto, paleta de colores, presupuesto editable (en Bs) y lista de pendientes.
+- `assets/presupuesto.js`: conceptos, cantidades y precios del presupuesto, y fechas de los pendientes.
+- En `assets/config.js`, `mostrarOrganizacion: false` quita el botón de la portada cuando se envíen las invitaciones.
