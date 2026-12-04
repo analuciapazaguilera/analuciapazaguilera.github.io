@@ -19,20 +19,24 @@
   var filtro = "todos", datos = [];
 
   function pintar(d) {
-    datos = d.invitados.map(function (g) { g.estado = estado(g); return g; });
+    // Personas por invitación: vienen de assets/invitados.js (no se muestran en la invitación)
+    var per = {}; (window.INVITADOS || []).forEach(function (g) { per[g.id] = g.personas || 1; });
+    datos = d.invitados.map(function (g) { g.estado = estado(g); g.personas = per[g.codigo] || 1; return g; });
     var total = datos.length, c = { acepto: 0, vio: 0, rechazo: 0, sinver: 0 }, aperturas = 0;
-    datos.forEach(function (g) { c[g.estado]++; aperturas += g.aperturas; });
+    var p = { acepto: 0, vio: 0, rechazo: 0, sinver: 0 }, personas = 0;
+    datos.forEach(function (g) { c[g.estado]++; p[g.estado] += g.personas; personas += g.personas; aperturas += g.aperturas; });
+    function gente(n) { return n + (n === 1 ? " persona" : " personas"); }
     var vieron = total - c.sinver;
     $("generado").textContent = "Datos de la hoja al " + P.fecha(d.generado, true);
 
     // KPIs
     var k = $("kpis"); k.innerHTML = "";
     var acentos = ["#fbe9a6", "#c4e5f6", "#74b356", "#ee8459", "#eadfcf"], ti = 0;
-    [["Invitaciones", total, "meta: " + E.capacidad, null],
+    [["Invitaciones", total, gente(personas) + " · meta: " + E.capacidad, null],
      ["Vieron su invitación", vieron, pct(vieron, total) + " · " + aperturas + " aperturas en total", null],
-     ["Aceptaron", c.acepto, pct(c.acepto, total) + " de las invitaciones", "acepto"],
-     ["Rechazaron", c.rechazo, pct(c.rechazo, total) + " de las invitaciones", "rechazo"],
-     ["Aún no la ven", c.sinver, pct(c.sinver, total) + " de las invitaciones", "sinver"]
+     ["Aceptaron", c.acepto, pct(c.acepto, total) + " · vienen " + gente(p.acepto), "acepto"],
+     ["Rechazaron", c.rechazo, pct(c.rechazo, total) + " · " + gente(p.rechazo), "rechazo"],
+     ["Aún no la ven", c.sinver, pct(c.sinver, total) + " · " + gente(p.sinver), "sinver"]
     ].forEach(function (t) {
       var d = el("div", "tile"), l = el("div", "lbl");
       if (t[3]) { var sw = el("span", "sw"); sw.style.background = COLOR[t[3]].color; if (t[3] === "sinver") sw.style.border = "1px solid #cdbfa9"; l.appendChild(sw); }
