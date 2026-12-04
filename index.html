@@ -32,7 +32,6 @@
   <section class="saludo">
     <h2 id="saludo-nombre">¡Hola!</h2>
     <p>Te invitamos a celebrar el primer cumpleaños de <b data-t="bebe">Ana Lucía</b>.</p>
-    <div id="pases" class="pases oculto"></div>
   </section>
 
   <section class="tarjeta">
@@ -61,18 +60,11 @@
   <section class="tarjeta" id="rsvp">
     <h3><em>¿Nos</em> acompañas?</h3>
     <p>Por favor confírmanos antes del <b data-t="confirmarAntesDe"></b>.</p>
+    <p id="sin-codigo" class="aviso oculto">Esta invitación es personal. Para confirmar, abre el enlace que te enviamos.</p>
     <form id="form-rsvp" novalidate>
-      <div class="campo" id="campo-nombre">
-        <label for="nombre">Tu nombre</label>
-        <input id="nombre" autocomplete="name" placeholder="Nombre y apellido" maxlength="80">
-      </div>
       <div class="opciones" role="radiogroup" aria-label="¿Asistirás?">
         <label class="opcion"><input type="radio" name="asiste" value="si" checked><span>¡Sí, ahí estaremos!</span></label>
         <label class="opcion"><input type="radio" name="asiste" value="no"><span>No podremos ir</span></label>
-      </div>
-      <div class="campo" id="campo-cuantos">
-        <label for="cuantos">¿Cuántas personas asistirán?</label><br>
-        <select id="cuantos"></select>
       </div>
       <div class="campo">
         <label for="nota">Una nota de felicitación para Analu</label>

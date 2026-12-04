@@ -1,13 +1,18 @@
 /**
- * Confirmaciones del cumple de Analu.
- * Recibe la respuesta de cada invitado desde la página web y la guarda en la hoja:
- *  - agrega una fila en la pestaña "Confirmaciones" (con la nota de felicitación)
- *  - actualiza "Respuesta" y "Asistentes confirmados" en la pestaña "Invitados"
+ * Invitaciones personales del cumple de Analu.
+ * La página web llama a este programa en dos casos:
+ *  - "apertura":  el invitado abrió su enlace. Se anota la fecha y hora de la
+ *                 última apertura y se suma 1 a la cantidad de aperturas.
+ *  - "respuesta": el invitado respondió. Se agrega una fila en "Confirmaciones"
+ *                 (con su nota de felicitación) y se actualiza su respuesta en "Invitados".
+ * Solo se aceptan códigos que estén en la pestaña "Invitados".
  *
  * Se pega en la hoja de Google: Extensiones > Apps Script.
  */
 const HOJA_INVITADOS = 'Invitados';
 const HOJA_CONFIRMACIONES = 'Confirmaciones';
+// Columnas de la pestaña Invitados (A = 1)
+const COL_CODIGO = 1, COL_NOMBRE = 2, COL_RESPUESTA = 6, COL_ULTIMA_APERTURA = 7, COL_APERTURAS = 8;
 const LARGO_MAX_NOTA = 600;
 
 function doPost(e) {
@@ -17,36 +22,26 @@ function doPost(e) {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     const libro = SpreadsheetApp.getActiveSpreadsheet();
     const invitados = libro.getSheetByName(HOJA_INVITADOS);
-    const confirmaciones = libro.getSheetByName(HOJA_CONFIRMACIONES);
 
-    const codigo = String(d.codigo || '').trim().toLowerCase().slice(0, 20);
-    const asiste = d.asiste === 'si';
-    let nombre = limpiar(d.nombre, 80);
-    let personas = asiste ? Math.max(1, parseInt(d.personas, 10) || 1) : 0;
-    const nota = limpiar(d.nota, LARGO_MAX_NOTA);
+    const invitado = buscar(invitados, d.codigo);
+    if (!invitado) return responder({ ok: false, error: 'Invitación no encontrada' });
 
-    // Busca al invitado por su código para usar su nombre y respetar sus pases
-    let fila = -1;
-    if (codigo) {
-      const n = Math.max(invitados.getLastRow() - 1, 1);
-      const datos = invitados.getRange(2, 1, n, 3).getValues();
-      for (let i = 0; i < datos.length; i++) {
-        if (String(datos[i][0]).trim().toLowerCase() === codigo) {
-          fila = i + 2;
-          nombre = datos[i][1];
-          const pases = Number(datos[i][2]) || personas;
-          personas = Math.min(personas, pases);
-          break;
-        }
-      }
+    if (d.tipo === 'apertura') {
+      const celdas = invitados.getRange(invitado.fila, COL_ULTIMA_APERTURA, 1, 2);
+      const aperturas = Number(celdas.getValues()[0][1]) || 0;
+      celdas.setValues([[new Date(), aperturas + 1]]);
+      return responder({ ok: true });
     }
-    if (!nombre) return responder({ ok: false, error: 'Falta el nombre' });
 
-    confirmaciones.appendRow([new Date(), fila > 0 ? codigo : '(sin código)', nombre,
-      asiste ? 'Sí' : 'No', personas, nota]);
-    if (fila > 0) invitados.getRange(fila, 7, 1, 2).setValues([[asiste ? 'Sí' : 'No', personas]]);
+    if (d.tipo === 'respuesta') {
+      const respuesta = d.asiste === 'si' ? 'Sí' : 'No';
+      libro.getSheetByName(HOJA_CONFIRMACIONES).appendRow(
+        [new Date(), invitado.codigo, invitado.nombre, respuesta, limpiar(d.nota, LARGO_MAX_NOTA)]);
+      invitados.getRange(invitado.fila, COL_RESPUESTA).setValue(respuesta);
+      return responder({ ok: true, nombre: invitado.nombre });
+    }
 
-    return responder({ ok: true, nombre: nombre });
+    return responder({ ok: false, error: 'Tipo de pedido desconocido' });
   } catch (err) {
     return responder({ ok: false, error: String(err) });
   } finally {
@@ -55,7 +50,21 @@ function doPost(e) {
 }
 
 function doGet() {
-  return responder({ ok: true, servicio: 'Confirmaciones del cumple de Analu' });
+  return responder({ ok: true, servicio: 'Invitaciones del cumple de Analu' });
+}
+
+// Devuelve { fila, codigo, nombre } del invitado con ese código, o null
+function buscar(hoja, codigo) {
+  const c = String(codigo || '').trim().toLowerCase().slice(0, 20);
+  if (!c) return null;
+  const n = Math.max(hoja.getLastRow() - 1, 1);
+  const datos = hoja.getRange(2, COL_CODIGO, n, COL_NOMBRE).getValues();
+  for (let i = 0; i < datos.length; i++) {
+    if (String(datos[i][0]).trim().toLowerCase() === c) {
+      return { fila: i + 2, codigo: String(datos[i][0]).trim(), nombre: datos[i][1] };
+    }
+  }
+  return null;
 }
 
 // Corta el texto y evita que la hoja lo interprete como fórmula

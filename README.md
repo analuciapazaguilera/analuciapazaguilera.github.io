@@ -3,7 +3,7 @@
 Invitación web del primer cumpleaños de **Ana Lucía Paz Aguilera** (nació el 27-03-2026).
 Papás: Roy Ruddy Paz Demiquel y María José Aguilera Cespedes.
 
-- `index.html`: la invitación. Cada invitado recibe su propio enlace `?i=ID`, que lo saluda por su nombre y muestra sus pases.
+- `index.html`: la invitación. Cada invitación es personal: el enlace `?i=ID` saluda al invitado por su nombre. Cada apertura anota en la hoja la fecha de la última apertura y suma una a la cantidad de aperturas (`&vista=1` no cuenta).
 - `invitados.html`: panel para enviar las invitaciones por WhatsApp (meta: 120 personas).
 - `assets/config.js`: fecha, hora, lugar y WhatsApp para confirmaciones.
 - `assets/invitados.js`: lista de invitados.
@@ -16,7 +16,7 @@ Las confirmaciones llegan como mensaje de WhatsApp al número configurado.
 - En `assets/config.js`, `mostrarOrganizacion: false` quita el botón de la portada cuando se envíen las invitaciones.
 
 ## Confirmaciones con nota de felicitación
-- La invitación tiene un formulario: asistencia, número de personas y una nota para Analu.
+- La invitación tiene un formulario: asistencia y una nota de felicitación para Analu.
 - `apps-script/Codigo.gs` se pega en la hoja de Google (Extensiones > Apps Script) y se publica como aplicación web.
-  Guarda cada respuesta en la pestaña **Confirmaciones** y actualiza la pestaña **Invitados**.
+  Guarda cada respuesta en la pestaña **Confirmaciones** y actualiza la pestaña **Invitados** (respuesta, última apertura y aperturas).
 - La dirección de la aplicación web va en `rsvpUrl` de `assets/config.js`.
