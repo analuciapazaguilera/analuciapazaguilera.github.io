@@ -7,6 +7,7 @@
 
   var items = [
     ["portada", "Portada", "./"],
+    ["historia", "Nuestra historia", "./#historias"],
     ["primer-anito", "Mi primer añito", "primer-anito.html"],
     ["organizacion", "Organización", "organizacion.html"],
     ["invitados", "Invitaciones", "invitados.html"],
