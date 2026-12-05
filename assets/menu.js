@@ -24,11 +24,6 @@
     if (it[0] === actual) { a.className = "activo"; a.setAttribute("aria-current", "page"); }
     li.appendChild(a); ul.appendChild(li);
   });
-  if (E.hojaOrganizacion) {
-    var li = document.createElement("li"), a = document.createElement("a");
-    a.href = E.hojaOrganizacion; a.target = "_blank"; a.rel = "noopener"; a.className = "externo"; a.textContent = "Hoja ↗"; a.title = "Hoja de Google";
-    li.appendChild(a); ul.appendChild(li);
-  }
   btn.onclick = function () {
     var abierto = nav.classList.toggle("abierto");
     btn.setAttribute("aria-expanded", abierto ? "true" : "false");

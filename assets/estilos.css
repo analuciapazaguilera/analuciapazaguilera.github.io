@@ -264,7 +264,6 @@ a.historia:hover .historia-img img{transform:scale(1.04)}
   background-image:linear-gradient(var(--oro),var(--oro));background-size:0 1px;background-repeat:no-repeat;background-position:50% 85%;transition:background-size .35s,color .3s}
 .menu ul a:hover{background-size:60% 1px;color:var(--tinta)}
 .menu ul a.activo{color:var(--tinta);font-weight:500;background-size:60% 1px}
-.menu ul a.externo{color:var(--oliva)}
 .menu-btn{display:none;font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:8px 16px;border-radius:999px;border:1px solid var(--linea);background:#fff;color:var(--texto);cursor:pointer}
 @media (max-width:860px){
   .menu-btn{display:block}
