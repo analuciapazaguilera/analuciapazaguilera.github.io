@@ -154,7 +154,7 @@ footer .firma{font-family:var(--script);font-size:2.4rem;color:var(--terracota);
 .musica.sonando .ondas i:nth-child(2){animation-delay:.2s}.musica.sonando .ondas i:nth-child(3){animation-delay:.4s}.musica.sonando .ondas i:nth-child(4){animation-delay:.1s}
 @keyframes onda{0%,100%{height:4px}50%{height:14px}}
 
-@media (max-width:480px){.portada-hero .sub{font-size:1.6rem}.portada-hero .sub:before,.portada-hero .sub:after{width:18px}.hero .sub{letter-spacing:.14em;gap:8px}.hero .sub:before,.hero .sub:after{width:16px}.hero h1{letter-spacing:.08em}.tarjeta{padding:32px 22px 24px}.cuenta div{min-width:68px}.opciones{grid-template-columns:1fr}}
+@media (max-width:480px){.hero .sub{letter-spacing:.14em;gap:8px}.hero .sub:before,.hero .sub:after{width:16px}.hero h1{letter-spacing:.08em}.tarjeta{padding:32px 22px 24px}.cuenta div{min-width:68px}.opciones{grid-template-columns:1fr}}
 
 
 /* ===== Portada: la historia de Analu ===== */
@@ -192,6 +192,7 @@ a.historia:hover .historia-img img{transform:scale(1.04)}
 .momento img{display:block;max-width:100%;width:420px;margin:10px auto 14px;border-radius:3px;box-shadow:var(--sombra-3d)}
 .linea-fin{text-align:center;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--suave);margin:0}
 .portada footer p:last-child{font-size:.95rem}
+@media (max-width:480px){.portada-hero .sub{font-size:1.5rem;gap:8px}.portada-hero .sub:before,.portada-hero .sub:after{width:14px}}
 
 /* ===== Páginas privadas: dashboard y felicitaciones ===== */
 .priv main{max-width:1060px}
