@@ -13,7 +13,7 @@
     if (g.respuesta === "No") return "rechazo";
     return g.aperturas > 0 ? "vio" : "sinver";
   }
-  function enlace(g) { return location.href.replace(/dashboard\.html.*$/, "") + "?i=" + encodeURIComponent(g.codigo); }
+  function enlace(g) { return location.href.replace(/dashboard\.html.*$/, "") + "primer-anito.html?i=" + encodeURIComponent(g.codigo); }
   function pct(n, t) { return t ? Math.round(n / t * 100) + "%" : "0%"; }
 
   var filtro = "todos", datos = [];

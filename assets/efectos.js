@@ -8,7 +8,7 @@ window.Efectos = (function () {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
   }, { threshold: 0, rootMargin: "0px 0px -40px 0px" }) : null;
   function revelar(raiz) {
-    (raiz || document).querySelectorAll(".tarjeta, .tile, .felicitacion, .saludo").forEach(function (el, i) {
+    (raiz || document).querySelectorAll(".tarjeta, .tile, .felicitacion, .saludo, .momento").forEach(function (el, i) {
       if (el.classList.contains("revelar") || el.closest(".sobre-capa")) return;
       if (!obs) return;
       el.classList.add("revelar"); el.style.transitionDelay = Math.min(i % 6, 5) * 60 + "ms";

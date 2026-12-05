@@ -154,7 +154,44 @@ footer .firma{font-family:var(--script);font-size:2.4rem;color:var(--terracota);
 .musica.sonando .ondas i:nth-child(2){animation-delay:.2s}.musica.sonando .ondas i:nth-child(3){animation-delay:.4s}.musica.sonando .ondas i:nth-child(4){animation-delay:.1s}
 @keyframes onda{0%,100%{height:4px}50%{height:14px}}
 
-@media (max-width:480px){.hero .sub{letter-spacing:.14em;gap:8px}.hero .sub:before,.hero .sub:after{width:16px}.hero h1{letter-spacing:.08em}.tarjeta{padding:32px 22px 24px}.cuenta div{min-width:68px}.opciones{grid-template-columns:1fr}}
+@media (max-width:480px){.portada-hero .sub{font-size:1.6rem}.portada-hero .sub:before,.portada-hero .sub:after{width:18px}.hero .sub{letter-spacing:.14em;gap:8px}.hero .sub:before,.hero .sub:after{width:16px}.hero h1{letter-spacing:.08em}.tarjeta{padding:32px 22px 24px}.cuenta div{min-width:68px}.opciones{grid-template-columns:1fr}}
+
+
+/* ===== Portada: la historia de Analu ===== */
+.portada-hero{text-align:center;padding:40px 0 10px}
+.arco-foto{width:min(220px,56vw);aspect-ratio:4/5;margin:0 auto;border-radius:999px 999px 6px 6px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 35%,#fff,#efe5d7 60%,#d8c6ad);box-shadow:var(--sombra-3d);outline:1px solid #fff;outline-offset:-10px;
+  display:flex;align-items:center;justify-content:center;animation:aparecer 1.4s cubic-bezier(.2,.7,.2,1) both}
+.arco-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arco-foto .mono{font-family:var(--script);font-size:6rem;color:#fff;text-shadow:0 2px 6px rgba(127,98,73,.45);line-height:1}
+.portada-hero .pre{margin:26px 0 0;font-size:.72rem;letter-spacing:.36em;text-transform:uppercase;color:var(--suave);animation:aparecer 1.2s .3s both}
+.portada-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,9vw,4.2rem);line-height:1.05;letter-spacing:.04em;margin:.2em 0 0;color:var(--tinta);animation:aparecer 1.2s .45s both}
+.portada-hero .sub{display:inline-flex;align-items:center;gap:14px;font-family:var(--script);font-size:1.9rem;color:var(--terracota);margin:.3em 0 0;animation:aparecer 1.2s .6s both}
+.portada-hero .sub:before,.portada-hero .sub:after{content:"";width:40px;height:1px;background:var(--oro)}
+.seccion{margin-top:64px}
+.titulo-sec{font-family:var(--serif);font-weight:500;font-size:2.1rem;text-align:center;margin:0 0 8px;color:var(--tinta)}
+.titulo-sec em{font-family:var(--script);font-style:normal;color:var(--terracota);font-size:1.25em;margin-right:.12em}
+.historias{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,380px));justify-content:center;gap:28px}
+a.historia{display:block;padding:0;overflow:hidden;color:inherit;text-decoration:none}
+a.historia:before{display:none}
+a.historia:hover{transform:translateY(-4px)}
+.historia-img{aspect-ratio:4/3;overflow:hidden;background:var(--arena)}
+.historia-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+a.historia:hover .historia-img img{transform:scale(1.04)}
+.historia-txt{padding:24px 28px 28px;text-align:center}
+.historia-txt small,.momento small{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--suave)}
+.historia-txt h3{font-family:var(--script);font-weight:400;font-size:2.4rem;color:var(--terracota);margin:4px 0 6px;line-height:1.2}
+.historia-txt p{margin:0 0 14px;color:var(--texto)}
+.ver{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--oro);padding-bottom:3px}
+.linea{list-style:none;margin:30px auto 0;padding:0;max-width:620px;position:relative}
+.momento{position:relative;text-align:center;padding:6px 0 18px;margin:0}
+.momento:not(:last-child):after{content:"";display:block;width:1px;height:44px;margin:18px auto 0;background:linear-gradient(var(--oro),transparent)}
+.momento:before{content:"";display:block;width:11px;height:11px;margin:0 auto 12px;border-radius:50%;background:var(--crema);border:1px solid var(--oro)}
+.momento h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin:2px 0 6px;color:var(--tinta)}
+.momento p{margin:0 auto 10px;max-width:460px}
+.momento img{display:block;max-width:100%;width:420px;margin:10px auto 14px;border-radius:3px;box-shadow:var(--sombra-3d)}
+.linea-fin{text-align:center;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--suave);margin:0}
+.portada footer p:last-child{font-size:.95rem}
 
 /* ===== Páginas privadas: dashboard y felicitaciones ===== */
 .priv main{max-width:1060px}
@@ -221,8 +258,8 @@ footer .firma{font-family:var(--script);font-size:2.4rem;color:var(--terracota);
   padding:10px max(20px,calc((100% - 1060px)/2));background:rgba(250,247,242,.9);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
 .menu .marca{font-family:var(--script);font-size:1.9rem;color:var(--terracota);text-decoration:none;line-height:1.2;margin-right:auto}
-.menu ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
-.menu ul a{display:block;padding:8px 12px;color:var(--texto);text-decoration:none;font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+.menu ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0}
+.menu ul a{display:block;padding:8px 10px;color:var(--texto);text-decoration:none;font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
   background-image:linear-gradient(var(--oro),var(--oro));background-size:0 1px;background-repeat:no-repeat;background-position:50% 85%;transition:background-size .35s,color .3s}
 .menu ul a:hover{background-size:60% 1px;color:var(--tinta)}
 .menu ul a.activo{color:var(--tinta);font-weight:500;background-size:60% 1px}

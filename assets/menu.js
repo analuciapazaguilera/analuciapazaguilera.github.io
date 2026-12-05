@@ -3,12 +3,13 @@
   var E = window.EVENTO, actual = document.body.dataset.menu;
   if (!actual) return;
   var q = new URLSearchParams(location.search);
-  if (actual === "portada" && (q.get("i") || !E.mostrarOrganizacion)) return;
+  if ((actual === "portada" || actual === "primer-anito") && (q.get("i") || !E.mostrarOrganizacion)) return;
 
   var items = [
     ["portada", "Portada", "./"],
-    ["organizacion", "Organización y presupuesto", "organizacion.html"],
-    ["invitados", "Enviar invitaciones", "invitados.html"],
+    ["primer-anito", "Mi primer añito", "primer-anito.html"],
+    ["organizacion", "Organización", "organizacion.html"],
+    ["invitados", "Invitaciones", "invitados.html"],
     ["dashboard", "Dashboard", "dashboard.html"],
     ["felicitaciones", "Felicitaciones", "felicitaciones.html"]
   ];
@@ -25,7 +26,7 @@
   });
   if (E.hojaOrganizacion) {
     var li = document.createElement("li"), a = document.createElement("a");
-    a.href = E.hojaOrganizacion; a.target = "_blank"; a.rel = "noopener"; a.className = "externo"; a.textContent = "Hoja de Google ↗";
+    a.href = E.hojaOrganizacion; a.target = "_blank"; a.rel = "noopener"; a.className = "externo"; a.textContent = "Hoja ↗"; a.title = "Hoja de Google";
     li.appendChild(a); ul.appendChild(li);
   }
   btn.onclick = function () {
